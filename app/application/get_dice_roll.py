@@ -1,6 +1,6 @@
 import random
 
-VALOR = 2
+VALOR = 4
 
 
 def get_dice_roll() -> int:
