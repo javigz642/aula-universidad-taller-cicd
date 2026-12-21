@@ -55,7 +55,7 @@ On windows:
 .\.venv\Scripts\Activate.ps1
 ```
 
-2. If you need to install new dependencies or remove them you can do so with:
+2. If you need to install new dependencies or remove them you can do so with: 
 
 ```sh
 uv add (--group dev) <package_name>
