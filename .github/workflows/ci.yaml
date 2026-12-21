@@ -1,30 +1,30 @@
 name: ci-workflow
 
 on:
-  # (3) Comprueba el código en cada Pull Request hacia main, antes de mergearlo.
+  # Comprobar el código en cada Pull Request hacia main, antes de mergearlo.
   pull_request:
     branches: [main]
-  # (3) Permite que deploy.yaml reutilice este workflow como primer paso.
+  # Permite que deploy.yaml reutilice este workflow como primer paso.
   workflow_call:
 
 jobs:
-  # (2) Nombre más general: ya no solo revisa el linter.
+  # Nombre más general: ya no solo revisa el linter.
   code-quality:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      # (1) La máquina de GitHub no trae uv: hay que instalarlo.
+      # La máquina de GitHub no trae uv: hay que instalarlo.
       #     También instala el Python indicado en .python-version.
       - name: Install uv
         uses: astral-sh/setup-uv@v6
 
-      # (4) --frozen: falla si uv.lock no está al día, en vez de cambiarlo sin avisar.
+      # --frozen: falla si uv.lock no está al día, en vez de cambiarlo sin avisar.
       - name: Install dependencies
         run: uv sync --frozen
 
-      # (2) Los 4 checks del README (sección "Code quality").
+      # Los 4 checks del README (sección "Code quality").
       - name: Lint
         run: uv run ruff check .
 
