@@ -13,12 +13,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # La máquina de GitHub no trae uv: hay que instalarlo.
       #     También instala el Python indicado en .python-version.
       - name: Install uv
-        uses: astral-sh/setup-uv@v6
+        uses: astral-sh/setup-uv@v10.4.2
 
       # --frozen: falla si uv.lock no está al día, en vez de cambiarlo sin avisar.
       - name: Install dependencies
